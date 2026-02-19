@@ -1,3 +1,9 @@
+/*
+ * stm32f410rb.h
+ *
+ *  Created on: Jan 27, 2025
+ *      Author: Ocean
+ */
 
 #ifndef INC_STM32F410RB_H_
 #define INC_STM32F410RB_H_
@@ -38,7 +44,7 @@
 #define GPIOB_BASEADDR  0x40020400U
 #define GPIOC_BASEADDR  0x40020800U
 #define GPIOH_BASEADDR  0x40021C00U
-#define RCC_BASEADDR    0x40023800
+#define RCC_BASEADDR    0x40023800U
 //Base Address of APB1 Peripherals
 
 #define I2C1_BASEADDR   0x40005400U
@@ -99,7 +105,8 @@ typedef struct
 {
 	volatile uint32_t MEMRMP;
 	volatile uint32_t PMC;
-	volatile uint32_t EXTICR[3];
+	volatile uint32_t EXTICR[4];
+	uint32_t  RESEVERD;
 	volatile uint32_t CFGR2;
 	volatile uint32_t CMPCR;
 	volatile uint32_t CFGR;
