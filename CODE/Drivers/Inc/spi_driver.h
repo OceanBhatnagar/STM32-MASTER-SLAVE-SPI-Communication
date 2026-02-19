@@ -1,3 +1,9 @@
+/*
+ * spi_driver.h
+ *
+ *  Created on: Jan 27, 2025
+ *      Author: Ocean
+ */
 
 #ifndef INC_SPI_DRIVER_H_
 #define INC_SPI_DRIVER_H_
@@ -12,7 +18,7 @@ typedef struct{
 	uint8_t SPI_BusConfig;
 	uint8_t SPI_DFF;
 	uint8_t SPI_CPHA;
-	uint8_t SPI_CPHO;
+	uint8_t SPI_CPOL;
 	uint8_t SPI_SSM;
 	uint8_t SPI_Speed;
 }SPI_Config_t;
@@ -63,14 +69,14 @@ void SPI_RECEIVE_DATA_INTERRUPT(SPI_HANDLE_t *SPIHandle,uint8_t *RX_Buffer,uint3
 
 
 //SPEED
-#define SPI_SCLK_DIV2     1
-#define SPI_SCLK_DIV4     2
-#define SPI_SCLK_DIV8     3
-#define SPI_SCLK_DIV16    4
-#define SPI_SCLK_DIV32    5
-#define SPI_SCLK_DIV64    6
-#define SPI_SCLK_DIV128   7
-#define SPI_SCLK_DIV256   8
+#define SPI_SCLK_DIV2     0
+#define SPI_SCLK_DIV4     1
+#define SPI_SCLK_DIV8     2
+#define SPI_SCLK_DIV16    3
+#define SPI_SCLK_DIV32    4
+#define SPI_SCLK_DIV64    5
+#define SPI_SCLK_DIV128   6
+#define SPI_SCLK_DIV256   7
 //DFF
 
 #define SPI_DFF_8B 0
