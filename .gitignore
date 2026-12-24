@@ -1,0 +1,29 @@
+# STM32CubeIDE / Eclipse CDT
+.metadata/
+Debug/
+Release/
+*.elf
+*.bin
+*.hex
+*.list
+*.map
+*.o
+*.d
+*.su
+*.cyclo
+*.launch
+
+# Arduino IDE
+*.ino.elf
+*.ino.hex
+*.ino.with_bootloader.hex
+build/
+
+# Logic Analyzer temporary / large captures
+*.sal
+
+# Editor & OS artifacts
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
