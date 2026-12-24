@@ -30,8 +30,8 @@ This repository implements an end-to-end **SPI Master–Slave communication link
 All STM32 register definitions (`GPIO`, `SPI`, `EXTI`, `SYSCFG`, `NVIC`), clock enables, and blocking data transfer routines are written directly against the STM32F410RB memory map in `CODE/Drivers/`. Pressing the STM32 user button (`PC13`) transmits a length-prefixed `"Hello"` frame over `SPI2` through a **3.3V-to-5V logic level shifter** to the Arduino, which decodes the stream via hardware `SPCR`/`SPSR`/`SPDR` registers and prints the result over UART (`9600` baud).
 
 For deeper technical documentation, see:
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Register map, SPI framing sequence, and driver API reference.
-- [docs/HARDWARE.md](docs/HARDWARE.md) — Full wiring diagram, level-shifter rail setup, and Logic Analyzer channel mapping.
+- [docs/ARCHITECTURE.md](#reference-architecture) — Register map, SPI framing sequence, and driver API reference.
+- [docs/HARDWARE.md](#reference-hardware) — Full wiring diagram, level-shifter rail setup, and Logic Analyzer channel mapping.
 
 ---
 
@@ -55,53 +55,27 @@ For deeper technical documentation, see:
 
 ### System Signal & Driver Flow
 
-```mermaid
-flowchart LR
-    subgraph STM32["STM32F410RB Master (3.3V)"]
-        BTN["Button PC13 (Active-Low)"]
-        MAIN["Main.c"]
-        SPI_DRV["spi_driver.c (SPI2)"]
-        GPIO_DRV["interrupt_driver.c (GPIOB/C)"]
-        BTN --> MAIN
-        MAIN --> SPI_DRV
-        MAIN --> GPIO_DRV
-    end
+<p align="center">
+  <img src="docs/images/architecture_roadmap.png" alt="System Architecture & Engineering Stack" width="100%" />
+</p>
 
-    LVL["Logic Level Shifter (3.3V <-> 5V)"]
-    LA["24 MHz Logic Analyzer (Saleae Logic 2)"]
-
-    subgraph ARD["Arduino Slave (5V)"]
-        SPI_HW["AVR Hardware SPI (SPCR/SPSR/SPDR)"]
-        INO["SPI_Receive.ino"]
-        SER["Serial Monitor (9600 baud)"]
-        SPI_HW --> INO --> SER
-    end
-
-    SPI_DRV -- "PB12(NSS), PB13(SCK), PB15(MOSI)" --> LVL
-    LVL -- "Pin 10(SS), Pin 13(SCK), Pin 11(MOSI)" --> SPI_HW
-    LVL -. "Probed Channels (D0, D1, D3)" .-> LA
-```
 
 ### Button-Triggered Transaction Sequence
 
-```mermaid
-sequenceDiagram
-    participant User as "User Button (PC13)"
-    participant Master as "STM32F410RB (SPI2)"
-    participant Slave as "Arduino (SPI Slave)"
 
-    Slave->>Slave: "Wait while digitalRead(SS) is HIGH"
-    User->>Master: "Press PC13 (reads 0)"
-    Master->>Master: "Debounce delay (500,000 cycles)"
-    Master->>Slave: "Enable SPI2 (SPE=1) -> NSS driven LOW"
-    Master->>Slave: "Send 1-byte length (0x05)"
-    Slave->>Slave: "dataLen = SPI_SlaveReceive()"
-    Master->>Slave: "Send 5-byte payload ('H','e','l','l','o')"
-    Slave->>Slave: "Store bytes in dataBuff[500]"
-    Master->>Master: "Wait SPI_BSY_FLAG == 0"
-    Master->>Slave: "Disable SPI2 (SPE=0) -> NSS returns HIGH"
-    Slave->>Slave: "Print 'Rcvd: Hello' & 'Length: 5'"
-```
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "Wait while digitalRead(SS) is HIGH"
+- "User Button (PC13)" → "STM32F410RB (SPI2)" — "Press PC13 (reads 0)"
+- "STM32F410RB (SPI2)" → "STM32F410RB (SPI2)" — "Debounce delay (500,000 cycles)"
+- "STM32F410RB (SPI2)" → "Arduino (SPI Slave)" — "Enable SPI2 (SPE=1) -> NSS driven LOW"
+- "STM32F410RB (SPI2)" → "Arduino (SPI Slave)" — "Send 1-byte length (0x05)"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "dataLen = SPI_SlaveReceive()"
+- "STM32F410RB (SPI2)" → "Arduino (SPI Slave)" — "Send 5-byte payload ('H','e','l','l','o')"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "Store bytes in dataBuff[500]"
+- "STM32F410RB (SPI2)" → "STM32F410RB (SPI2)" — "Wait SPI_BSY_FLAG == 0"
+- "STM32F410RB (SPI2)" → "Arduino (SPI Slave)" — "Disable SPI2 (SPE=0) -> NSS returns HIGH"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "Print 'Rcvd: Hello' & 'Length: 5'"
+
+
 
 ---
 
@@ -157,7 +131,7 @@ SPI signal integrity, chip-select framing, and timing were captured using a **24
 3. Build the project and flash it to the **STM32 Nucleo-F410RB** via ST-LINK.
 
 ### Step 3 — Run & Verify
-1. Ensure the 3.3V–5V logic level shifter and common `GND` are wired per [docs/HARDWARE.md](docs/HARDWARE.md).
+1. Ensure the 3.3V–5V logic level shifter and common `GND` are wired per [docs/HARDWARE.md](#reference-hardware).
 2. Press the user button (`PC13`) on the Nucleo board.
 3. Observe the Arduino Serial Monitor output:
    ```text
@@ -216,3 +190,163 @@ STM32-MASTER-SLAVE-SPI-Communication/
 **Built by [Ocean Bhatnagar](https://github.com/OceanBhatnagar)** • Licensed under the [MIT License](LICENSE)
 
 </div>
+
+
+<a id="reference-architecture"></a>
+<details>
+<summary>Engineering reference — Architecture</summary>
+
+# Firmware & Driver Architecture
+
+This document details the bare-metal register abstractions, SPI protocol framing, and peripheral drivers implemented for the **STM32F410RB** SPI Master and **Arduino** SPI Slave.
+
+---
+
+## 1. Layered Firmware Architecture
+
+
+- Application: Main.c → SPI Driver: spi_driver.c / .h
+- Application: Main.c → GPIO & EXTI Driver: interrupt_driver.c / .h
+- SPI Driver: spi_driver.c / .h → MCU Register Map: stm32f410rb.h
+- GPIO & EXTI Driver: interrupt_driver.c / .h → MCU Register Map: stm32f410rb.h
+- Application: SPI_Receive.ino → AVR SPI Registers: SPCR / SPSR / SPDR
+- Application: SPI_Receive.ino → Serial Console: 9600 baud
+- STM32F410RB Master (Bare-Metal C) -- "SPI Mode 0 (NSS, SCK, MOSI) via 3.3V-5V Shifter" → Arduino Slave (AVR C/C++)
+
+
+
+---
+
+## 2. STM32F410RB Register-Level Header (`stm32f410rb.h`)
+
+The custom device header maps bus segments, peripheral base addresses, and NVIC registers without relying on STM32 HAL or CMSIS:
+
+| Domain | Defined Base Addresses / Structs |
+| :--- | :--- |
+| **Memory Map** | `FLASH_BASEADDR` (`0x08000000U`), `SRAM_BASEADDR` (`0x20000000U`), `ROM_BASEADDR` (`0x1FFF0000U`) |
+| **Bus Segments** | `APB1` (`0x40000000U`), `APB2` (`0x40010000U`), `AHB1` (`0x40020000U`) |
+| **GPIO (`AHB1`)** | `GPIOA` (`0x40020000U`), `GPIOB` (`0x40020400U`), `GPIOC` (`0x40020800U`), `GPIOH` (`0x40021C00U`) via `GPIO_REGDEF_t` |
+| **SPI (`APB1`/`APB2`)** | `SPI1` (`0x40013000U`), `SPI2` (`0x40003800U`), `SPI5` (`0x40015000U`) via `SPI_REGDEF_t` |
+| **EXTI & SYSCFG (`APB2`)** | `EXTI` (`0x40013C00U`), `SYSCFG` (`0x40013800U`) via `EXTI_REGDEF_t` and `SYSCFG_REGDEF_t` |
+| **NVIC** | `NVIC_ISER0..3` (`0xE000E100`+), `NVIC_ICER0..3` (`0xE000E180`+), `NVIC_Priority` (`0xE000E400`) |
+
+---
+
+## 3. SPI Frame & Communication Sequence
+
+In `CODE/Src/Main.c`, the STM32 polls the onboard user button on `PC13` (active-low). Once pressed and software-debounced, it executes a length-prefixed SPI transaction in **Mode 0** (`CPOL = 0`, `CPHA = 0`) with 8-bit frames (`SPI_DFF_8B`) and `f_PCLK / 8` clock prescaler (`SPI_SCLK_DIV8`).
+
+
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "SPI_SlaveInit() -> SPCR = (1 << SPE)"
+- "Arduino (SPI Slave)" → "Serial Monitor (9600)" — "Slave waiting for ss to go low"
+- Note on Slave: "Blocks on while(digitalRead(SS))"
+- "User Button (PC13)" → "STM32F410RB (SPI2 Master)" — "Button Pressed (PC13 == 0)"
+- "STM32F410RB (SPI2 Master)" → "STM32F410RB (SPI2 Master)" — "delay() (500,000 loop cycles)"
+- "STM32F410RB (SPI2 Master)" → "Arduino (SPI Slave)" — "SPI_PeripheralControl(SPI2, 1) -> SPE=1, NSS LOW (SSOE=1)"
+- "STM32F410RB (SPI2 Master)" → "Arduino (SPI Slave)" — "SPI_SEND_DATA(&Length, 1) -> 0x05"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "dataLen = SPI_SlaveReceive() -> 5"
+- loop "5 bytes (i = 0 .. 4)"
+- "STM32F410RB (SPI2 Master)" → "Arduino (SPI Slave)" — "SPI_SEND_DATA(user[i]) -> 'H', 'e', 'l', 'l', 'o'"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "dataBuff[i] = SPI_SlaveReceive()"
+- end
+- "STM32F410RB (SPI2 Master)" → "STM32F410RB (SPI2 Master)" — "Wait SPI_BSY_FLAG == 0"
+- "STM32F410RB (SPI2 Master)" → "Arduino (SPI Slave)" — "SPI_PeripheralControl(SPI2, 0) -> SPE=0, NSS HIGH"
+- "Arduino (SPI Slave)" → "Arduino (SPI Slave)" — "dataBuff[5] = '\\0'"
+- "Arduino (SPI Slave)" → "Serial Monitor (9600)" — "Prints 'Rcvd: Hello' & 'Length: 5'"
+
+
+
+---
+
+## 4. Driver API Reference
+
+### 4.1 SPI Driver (`spi_driver.h` / `spi_driver.c`)
+
+| Function | Status | Description |
+| :--- | :--- | :--- |
+| `SPI_init(SPI_HANDLE_t *SPIHandle)` | Implemented | Disables `SPE`, enables `RCC` peripheral clock for `SPI1`/`SPI2`/`SPI5`, and configures `SPI_CR1` (`MSTR`, `BIDIMODE`/`RXONLY`, `BR[5:3]`, `DFF`, `CPOL`, `CPHA`, `SSM`). |
+| `SPI_PeripheralControl(SPI_REGDEF_t *pSPIx, uint8_t EnorDi)` | Implemented | Sets `SPE` (`CR1` bit 6) to enable, or waits for `BSY` (`SR` bit 7, timeout `10000`) before clearing `SPE`. |
+| `SSI_config(SPI_REGDEF_t *pSPIx, uint8_t EnorDi)` | Implemented | Sets or clears `SSI` (`CR1` bit 8) for software slave management. |
+| `SSOE_config(SPI_REGDEF_t *pSPIx, uint8_t EnorDi)` | Implemented | Sets or clears `SSOE` (`CR2` bit 2) to enable hardware `NSS` output in master mode. |
+| `SPI_GETFLAG(SPI_REGDEF_t *pSPIx, uint32_t FlagName)` | Implemented | Checks `SPI_TXE_FLAG` (`1<<1`), `SPI_RXE_FLAG` (`1<<0`), or `SPI_BSY_FLAG` (`1<<7`) in `SPI_SR`. |
+| `SPI_SEND_DATA(SPI_REGDEF_t *pSPIx, uint8_t *TX_Buffer, uint32_t Len)` | Implemented | Blocking 8-bit or 16-bit (`DFF`) transmit loop; clears `OVR` via `SPI_DR`/`SPI_SR` read and waits for `BSY` clear. |
+| `SPI_RECEIVE_DATA(SPI_REGDEF_t *pSPIx, uint8_t *RX_Buffer, uint32_t Len)` | Implemented | Blocking 8-bit or 16-bit (`DFF`) receive loop polling `SPI_RXE_FLAG`. |
+| `SPI_IRQCONFIG`, `SPI_IRQPriority`, `SPI_IRQHandling`, `SPI_SEND_DATA_INTERRUPT`, `SPI_RECEIVE_DATA_INTERRUPT` | Declared in `.h` | Prototypes reserved for interrupt-driven non-blocking SPI transfers (not yet implemented in `spi_driver.c`). |
+
+### 4.2 GPIO & EXTI Driver (`interrupt_driver.h` / `interrupt_driver.c`)
+
+| Function | Status | Description |
+| :--- | :--- | :--- |
+| `GPIO_init(GPIO_HANDLE_t *pGPIOHandle)` | Implemented | Configures `MODER` (Input, Output, AltFunction, Analog) or `EXTI` edge triggers (`FTSR`/`RTSR`, `SYSCFG->EXTICR`, `EXTI->IMR`), plus `OSPEEDER`, `PUPDR`, `OTYPER`, and `AFR[0..1]`. |
+| `GPIO_INPUT_PINREAD` / `GPIO_INPUT_PORTREAD` | Implemented | Reads single pin or full 16-bit port from `IDR`. |
+| `GPIO_OUTPUT_PINWRITE` / `PORTWRITE` / `TOGGLEPIN` | Implemented | Writes or toggles pins via `ODR`. |
+| `GPIO_IRQCONFIG` / `GPIO_IRQPriority` / `GPIO_IRQHandling` | Implemented | Configures NVIC `ISER`/`ICER`, interrupt priority registers, and clears pending `EXTI->PR` flag. |
+| `GPIO_deinit(GPIO_REGDEF_t *pGPIOx)` | Declared in `.h` | Prototype reserved for peripheral reset (not yet implemented in `interrupt_driver.c`). |
+
+### 4.3 Arduino Slave (`CODE/Arduino/SPI_Receive.ino`)
+
+- **`SPI_SlaveInit()`**: Sets `SCK`, `MOSI`, `SS` as `INPUT`, `MISO` as `OUTPUT`, and sets `SPCR = (1 << SPE)` to enable AVR hardware SPI in slave mode.
+- **`SPI_SlaveReceive()`**: Polls `while(!(SPSR & (1<<SPIF)))` and returns `SPDR`.
+- **`SPI_SlaveTransmit(char data)`**: Helper to load `SPDR` and wait for `SPIF` (available for future full-duplex response).
+
+
+</details>
+
+
+<a id="reference-hardware"></a>
+<details>
+<summary>Engineering reference — Hardware</summary>
+
+# Hardware Setup & Wiring Guide
+
+This document describes the electrical connections, voltage-level translation, and logic analyzer probing used to connect the **3.3V STM32F410RB Nucleo** master to the **5V Arduino** slave.
+
+---
+
+## 1. System Hardware Topology
+
+
+- LV Side (3.3V Reference) <→ HV Side (5V Reference)
+- PB12: SPI2_NSS (AF5) → LV Side (3.3V Reference)
+- PB13: SPI2_SCK (AF5) → LV Side (3.3V Reference)
+- PB15: SPI2_MOSI (AF5) → LV Side (3.3V Reference)
+- HV Side (5V Reference) → Pin 10: SS (Input)
+- HV Side (5V Reference) → Pin 13: SCK (Input)
+- HV Side (5V Reference) → Pin 11: MOSI (Input)
+
+
+
+---
+
+## 2. Pin-to-Pin Wiring Table
+
+| Signal | STM32F410RB Pin | STM32 Configuration | Level Shifter | Arduino Pin | Arduino Direction |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **NSS / SS** (Chip Select) | `PB12` | `AF5` (`SPI2_NSS`), Push-Pull, High Speed, Hardware `SSOE=1` | LV ↔ HV | `10` (`SPI_SS`) | `INPUT` |
+| **SCK** (Serial Clock) | `PB13` | `AF5` (`SPI2_SCK`), Push-Pull, High Speed, `CPOL=0`, `CPHA=0` | LV ↔ HV | `13` (`SPI_SCK`) | `INPUT` |
+| **MOSI** (Master Out Slave In) | `PB15` | `AF5` (`SPI2_MOSI`), Push-Pull, High Speed | LV ↔ HV | `11` (`SPI_MOSI`) | `INPUT` |
+| **MISO** (Master In Slave Out) | `PB14` *(commented out in `Main.c`)* | Reserved (`AF5`) | LV ↔ HV *(optional)* | `12` (`SPI_MISO`) | `OUTPUT` |
+| **User Trigger Button** | `PC13` | `GPIOMODE_INPUT`, `NOPULL`, Active-Low | — | — | — |
+| **Power & Ground** | `3V3` / `GND` | Reference rail for LV side + common ground | `LV = 3.3V`, `HV = 5V`, `GND` | `5V` / `GND` | Reference rail for HV side + common ground |
+
+> [!IMPORTANT]
+> **Voltage Compatibility:** The STM32F410RB operates at **3.3V** while standard AVR Arduino boards (e.g., Arduino Uno) operate at **5V**. Always route `NSS`, `SCK`, `MOSI` (and `MISO` if enabled) through the 3.3V-to-5V logic level shifter and tie both boards' `GND` rails together on the breadboard.
+
+---
+
+## 3. Logic Analyzer Setup & Capture Notes
+
+In the verified hardware setup ([Project Photograph.jpg](Project%20Photograph.jpg) and [Logic_Analyzer.png](Logic_Analyzer.png)):
+
+- **Instrument:** 24 MHz 8-channel USB Logic Analyzer running **Saleae Logic 2** with the built-in **SPI** protocol analyzer.
+- **Observed Channel Mapping in `Logic_Analyzer.png`:**
+  - `D0`: `SPI - Clock` (`SCK`)
+  - `D1`: `SPI - MOSI` (data bytes)
+  - `D3`: `SPI - Enable` (`NSS` / Chip Select, active-low)
+- **Verification Criteria:**
+  1. `Enable` (`NSS`) transitions **LOW** before the first clock burst and returns **HIGH** after the final byte finishes shifting out (`BSY == 0`).
+  2. `Clock` (`SCK`) idles **LOW** (`CPOL = 0`) and samples on the rising edge (`CPHA = 0`).
+  3. The first transmitted byte encodes the payload length (`0x05`), followed by the 5 ASCII characters `"Hello"`.
+
+
+</details>
