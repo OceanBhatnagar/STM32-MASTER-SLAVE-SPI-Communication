@@ -1,443 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1920" viewBox="0 0 1480 1920">
-<defs>
-  <pattern id="hatch" width="16" height="16" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-    <line x1="0" y1="0" x2="0" y2="16" stroke="#BCE0EC" stroke-width="5" stroke-opacity="0.45"/>
-  </pattern>
-  <clipPath id="midBandClip">
-    <rect x="44" y="698" width="1392" height="712" rx="18"/>
-  </clipPath>
-  <linearGradient id="softBg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#FFFFFF"/>
-    <stop offset="100%" stop-color="#FAFBFD"/>
-  </linearGradient>
-</defs>
-
-<rect width="1480" height="1920" fill="url(#softBg)"/>
-<text x="46" y="66" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="39.0" font-weight="800" fill="#0F172A" letter-spacing="-0.4">STM32–Arduino SPI Communication</text>
-<text x="1434" y="62" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18.0" font-weight="600" fill="#475569">System Architecture &amp; Engineering Stack</text>
-
-<rect x="46" y="90" width="30" height="17" rx="4" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="84" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Implemented / Core</text>
-<rect x="218" y="90" width="30" height="17" rx="4" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="256" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Supporting / Configured</text>
-<rect x="428" y="90" width="30" height="17" rx="4" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="466" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Planned / Roadmap</text>
-<circle cx="617" cy="98.5" r="8.5" fill="none" stroke="#64748B" stroke-width="1.4"/>
-<text x="617" y="103" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569">i</text>
-<text x="633" y="103.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" fill="#475569">Every implemented item maps directly to verified source files, configs &amp; schematics in this repo</text>
-<rect x="44" y="130" width="1392" height="552" rx="18" fill="#EFF6F9" stroke="#0891A5" stroke-width="3.2"/>
-<text x="72" y="406" text-anchor="middle" transform="rotate(-90 72 406)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#0B7285">SOFTWARE</text>
-<text x="108.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Languages &amp; Core</text>
-<rect x="108.0" y="191.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="190.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="164.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Bare-Metal C</text>
-<rect x="228.0" y="191.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="228.0" y="190.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="284.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">AVR C / .ino</text>
-<rect x="108.0" y="237.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="236.0" width="112.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="164.0" y="256.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Reg Headers</text>
-<rect x="228.0" y="237.8" width="112.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="228.0" y="236.0" width="112.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="284.0" y="256.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">IRQ TX/RX</text>
-<rect x="108" y="290" width="232" height="106" rx="10" fill="rgba(255,255,255,0.72)" stroke="#94A3B8" stroke-width="1.2"/>
-<text x="224" y="316" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0B7285">TARGET PLATFORM</text>
-<text x="224" y="338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">STM32F410RB + Arduino</text>
-<text x="224" y="358" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.9" fill="#475569">SPI2 Master (3.3V) -&gt; AVR Slave (5V)</text>
-<text x="224" y="378" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Mode 0 · 8-bit · f_PCLK/8</text>
-<text x="370.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Firmware Patterns</text>
-<rect x="370.0" y="191.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="190.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Zero-HAL Register Drivers</text>
-<rect x="370.0" y="236.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="235.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="255.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Blocking SPI TX/RX Loops</text>
-<rect x="370.0" y="281.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="280.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="490.0" y="300.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Hardware NSS (SSOE = 1)</text>
-<rect x="370.0" y="326.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="325.0" width="240.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="490.0" y="345.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Software Loop Debounce</text>
-<rect x="370.0" y="371.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="370.0" y="370.0" width="240.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="490.0" y="390.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Interrupt-Driven SPI</text>
-<text x="640.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Build, Flash &amp; Debug</text>
-<rect x="640.0" y="191.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="190.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="760.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">STM32CubeIDE / ARM GCC</text>
-<rect x="640.0" y="236.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="235.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="760.0" y="255.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">ST-LINK Flash &amp; Debug</text>
-<rect x="640.0" y="281.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="280.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="760.0" y="300.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Arduino IDE Upload</text>
-<rect x="640.0" y="326.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="325.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="760.0" y="345.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Saleae Logic 2 Analyzer</text>
-<rect x="640.0" y="371.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="640.0" y="370.0" width="240.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="760.0" y="390.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">EXTI Button Trigger</text>
-<text x="910.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Slave Output &amp; Decode</text>
-<rect x="910.0" y="191.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="190.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">UART Serial (9600 baud)</text>
-<rect x="910.0" y="236.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="235.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="255.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">dataBuff[500] RX Buffer</text>
-<rect x="910.0" y="281.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="280.0" width="240.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1030.0" y="300.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Length-Prefixed Frame</text>
-<rect x="910.0" y="326.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="325.0" width="240.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1030.0" y="345.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI Protocol Decoding</text>
-<rect x="910.0" y="371.8" width="240.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="910.0" y="370.0" width="240.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1030.0" y="390.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Full-Duplex ACK (MISO)</text>
-<text x="1182.0" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569" style="letter-spacing:0.8px;">FUTURE SOFTWARE</text>
-<rect x="1182.0" y="191.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="190.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="210.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">SPI_SEND_DATA_INTERRUPT</text>
-<rect x="1182.0" y="237.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="236.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="256.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">SPI_RECEIVE_DATA_INT</text>
-<rect x="1182.0" y="283.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="282.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="302.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">SPI_IRQHandling() ISR</text>
-<rect x="1182.0" y="329.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="328.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="348.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">SPI_SlaveTransmit() ACK</text>
-<rect x="1182.0" y="375.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="374.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="394.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">PC13 EXTI Edge Trigger</text>
-<rect x="1182.0" y="421.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="420.0" width="224.0" height="36.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1294.0" y="440.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">GPIO_deinit() Reset</text>
-<rect x="1182.0" y="467.8" width="224.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1182.0" y="466.0" width="224.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1294.0" y="486.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">16-bit DFF Frame Mode</text>
-<rect x="644" y="424" width="506" height="242" rx="14" fill="rgba(255,255,255,0.68)" stroke="#0891A5" stroke-width="1.8"/>
-<rect x="664.0" y="411.0" width="271.8" height="26" rx="13" fill="#EFF6F9" stroke="#0891A5" stroke-width="2.0"/>
-<text x="799.9" y="428.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0891A5">Runtime Flow &amp; Key Capabilities</text>
-<rect x="664.0" y="453.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="452.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="778.0" y="473.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">1. Slave Waits for SS LOW</text>
-<rect x="902.0" y="453.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="452.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1016.0" y="473.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">2. PC13 Press + Debounce</text>
-<rect x="664.0" y="501.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="500.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="778.0" y="521.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">3. SPE=1 Drives NSS LOW</text>
-<rect x="902.0" y="501.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="500.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1016.0" y="521.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">4. Send Len Header (0x05)</text>
-<rect x="664.0" y="549.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="548.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="778.0" y="569.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">5. Shift 5B &#x27;Hello&#x27; Frame</text>
-<rect x="902.0" y="549.8" width="228.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="902.0" y="548.0" width="228.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1016.0" y="569.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">6. BSY=0 -&gt; SPE=0 &amp; Log</text>
-<rect x="664.0" y="607.8" width="466.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="606.0" width="466.0" height="40.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="897.0" y="628.2" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.4" font-weight="600" fill="#1F2937">PC13 Trigger -&gt; SPI2 Master (0x05 + &#x27;Hello&#x27;) -&gt; Level Shifter -&gt; Arduino UART (9600)</text>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="#FFF8E1"/>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="url(#hatch)" clip-path="url(#midBandClip)"/>
-<rect x="44" y="698" width="1392" height="712" rx="18" fill="none" stroke="#E0A520" stroke-width="3.2"/>
-<text x="72" y="1054" text-anchor="middle" transform="rotate(-90 72 1054)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="3.5" fill="#B7791F">SOFTWARE ∩ HARDWARE</text>
-<rect x="98" y="424" width="522" height="498" rx="14" fill="rgba(255,255,255,0.22)" stroke="#6B3FA0" stroke-width="2.6"/>
-<rect x="118.0" y="411.0" width="295.2" height="26" rx="13" fill="#EFF6F9" stroke="#6B3FA0" stroke-width="2.0"/>
-<text x="265.6" y="428.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#6B3FA0">Bare-Metal Driver &amp; Register Layer</text>
-<rect x="116.0" y="453.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="452.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="472.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">stm32f410rb.h Memory Map</text>
-<rect x="364.0" y="453.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="452.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="483.0" y="472.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI_init() &amp; CR1 Config</text>
-<rect x="116.0" y="499.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="498.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="518.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI_PeripheralControl()</text>
-<rect x="364.0" y="499.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="498.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="483.0" y="518.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI_SEND_DATA() + OVR</text>
-<rect x="116.0" y="545.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="544.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="564.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI_RECEIVE_DATA()</text>
-<rect x="364.0" y="545.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="544.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="483.0" y="564.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SSOE_config / SSI_config</text>
-<rect x="116.0" y="591.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="590.0" width="238.0" height="36.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="610.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">GPIO_init() / EXTI Setup</text>
-<rect x="364.0" y="591.8" width="238.0" height="36.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="364.0" y="590.0" width="238.0" height="36.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="483.0" y="610.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">NVIC ISER/ICER/Priority</text>
-<rect x="116.0" y="637.8" width="486.0" height="32.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="116.0" y="636.0" width="486.0" height="32.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="359.0" y="654.3" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.6" font-weight="600" fill="#1F2937">SPI2 CR1: MSTR=1, CPOL=0, CPHA=0, DFF=8b, BR=f_PCLK/8, SSM=0</text>
-<text x="122.0" y="758.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#5B21B6">Active Firmware &amp; Slave Modules</text>
-<rect x="118.0" y="771.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="770.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="784.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Main.c</text>
-<text x="235.0" y="799.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Master App &amp; Poll</text>
-<rect x="362.0" y="771.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="770.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="784.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">spi_driver.c</text>
-<text x="479.0" y="799.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPI1 / SPI2 / SPI5</text>
-<rect x="118.0" y="819.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="818.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="832.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">interrupt_driver.c</text>
-<text x="235.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIO / EXTI / NVIC</text>
-<rect x="362.0" y="819.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="818.0" width="234.0" height="40.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="832.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPI_Receive.ino</text>
-<text x="479.0" y="847.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">AVR Slave Loop</text>
-<rect x="118.0" y="867.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="866.0" width="234.0" height="40.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="235.0" y="880.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPI_BSY_FLAG</text>
-<text x="235.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Timeout Guard (10k)</text>
-<rect x="362.0" y="867.8" width="234.0" height="40.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="866.0" width="234.0" height="40.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="479.0" y="880.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">SPI_SlaveTransmit()</text>
-<text x="479.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Full-Duplex Helper</text>
-<rect x="98" y="724" width="522" height="660" rx="14" fill="none" stroke="#C0392B" stroke-width="2.6"/>
-<rect x="118.0" y="711.0" width="264.0" height="26" rx="13" fill="#FFF8E1" stroke="#C0392B" stroke-width="2.0"/>
-<text x="250.0" y="728.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#C0392B">STM32F410RB &amp; AVR Slave Blocks</text>
-<text x="122.0" y="950.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#7F1D1D">Memory-Mapped Registers &amp; Peripherals</text>
-<rect x="118.0" y="969.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="968.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="989.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">FLASH (0x08000000U)</text>
-<rect x="362.0" y="969.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="968.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="989.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SRAM (0x20000000U)</text>
-<rect x="118.0" y="1017.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1016.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1037.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">AHB1 Bus (0x40020000U)</text>
-<rect x="362.0" y="1017.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1016.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="1037.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">APB1 / APB2 Buses</text>
-<rect x="118.0" y="1065.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1064.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1085.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI2 (0x40003800U)</text>
-<rect x="362.0" y="1065.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1064.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="479.0" y="1085.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SPI1 / SPI5 Mapped</text>
-<rect x="118.0" y="1113.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1112.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1133.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">GPIOA/B/C/H (AHB1)</text>
-<rect x="362.0" y="1113.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1112.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="1133.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PB12/13/15 AF5 Pins</text>
-<rect x="118.0" y="1161.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1160.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1181.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PC13 Button Input</text>
-<rect x="362.0" y="1161.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1160.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="479.0" y="1181.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SYSCFG (0x40013800U)</text>
-<rect x="118.0" y="1209.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1208.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="235.0" y="1229.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">EXTI (0x40013C00U)</text>
-<rect x="362.0" y="1209.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1208.0" width="234.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="479.0" y="1229.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">NVIC (0xE000E100+)</text>
-<rect x="118.0" y="1257.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1256.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1277.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">AVR SPCR (SPE = 1)</text>
-<rect x="362.0" y="1257.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1256.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="479.0" y="1277.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">AVR SPSR (SPIF Poll)</text>
-<rect x="118.0" y="1305.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="118.0" y="1304.0" width="234.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="235.0" y="1325.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">AVR SPDR Shift Reg</text>
-<rect x="362.0" y="1305.8" width="234.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="362.0" y="1304.0" width="234.0" height="38.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="479.0" y="1325.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">PB14 MISO (Reserved)</text>
-<rect x="644" y="724" width="510" height="660" rx="14" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="2.6"/>
-<rect x="664.0" y="711.0" width="201.6" height="26" rx="13" fill="#FFF8E1" stroke="#334155" stroke-width="2.0"/>
-<text x="764.8" y="728.7" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155">Interfaces &amp; Protocols</text>
-<text x="666.0" y="764.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Wired Signal Mapping</text>
-<rect x="664.0" y="781.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="780.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="801.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PB12 NSS &lt;-&gt; Pin 10 SS</text>
-<rect x="664.0" y="829.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="828.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="849.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PB13 SCK &lt;-&gt; Pin 13 SCK</text>
-<rect x="664.0" y="877.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="876.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="897.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PB15 MOSI &lt;-&gt; Pin 11 MOSI</text>
-<rect x="664.0" y="925.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="924.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="945.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">PC13 User Button (In)</text>
-<rect x="664.0" y="973.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="972.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="993.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">UART Serial (9600 baud)</text>
-<rect x="664.0" y="1021.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1020.0" width="224.0" height="38.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="776.0" y="1041.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">PB14 MISO &lt;-&gt; Pin 12</text>
-<text x="666.0" y="1094.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">SPI Protocol Layer</text>
-<rect x="664.0" y="1111.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1110.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1131.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Mode 0 (CPOL=0, CPHA=0)</text>
-<rect x="664.0" y="1159.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1158.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1179.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">8-Bit DFF Frame Format</text>
-<rect x="664.0" y="1207.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1206.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1227.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Length (0x05) + Payload</text>
-<rect x="664.0" y="1255.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1254.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="776.0" y="1275.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Hardware NSS (SSOE=1)</text>
-<rect x="664.0" y="1303.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="664.0" y="1302.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="776.0" y="1323.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">f_PCLK / 8 Prescaler</text>
-<text x="914.0" y="764.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Probing &amp; Roadmap</text>
-<rect x="912.0" y="781.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="780.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="801.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">LA D0: SPI Clock (SCK)</text>
-<rect x="912.0" y="829.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="828.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="849.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">LA D1: SPI MOSI Data</text>
-<rect x="912.0" y="877.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="876.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="897.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">LA D3: SPI Enable (NSS)</text>
-<rect x="912.0" y="925.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="924.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="945.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">24 MHz Sampling Capture</text>
-<rect x="912.0" y="973.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="972.0" width="224.0" height="38.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1024.0" y="993.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Non-Blocking IRQ SPI</text>
-<rect x="912.0" y="1021.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1020.0" width="224.0" height="38.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1024.0" y="1041.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Full-Duplex Bidirectional</text>
-<text x="914.0" y="1094.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Power &amp; Voltage Rails</text>
-<rect x="912.0" y="1111.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1110.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="1131.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">STM32 3.3V Logic (LV)</text>
-<rect x="912.0" y="1159.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1158.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="1179.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Arduino 5V Logic (HV)</text>
-<rect x="912.0" y="1207.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1206.0" width="224.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1024.0" y="1227.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Shared Breadboard GND</text>
-<rect x="912.0" y="1255.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1254.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="1275.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">ST-LINK USB Power</text>
-<rect x="912.0" y="1303.8" width="224.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="912.0" y="1302.0" width="224.0" height="38.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1024.0" y="1323.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Arduino USB Power</text>
-<text x="1182.0" y="742.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.4" font-weight="700" fill="#475569" style="letter-spacing:0.8px;">HARDWARE-FACING SW</text>
-<rect x="1180.0" y="763.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="762.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="779.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">RCC Clock Enable</text>
-<text x="1294.0" y="794.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPI1 / SPI2 / SPI5</text>
-<rect x="1180.0" y="821.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="820.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="837.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIOB AF5 Mux</text>
-<text x="1294.0" y="852.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">PB12, PB13, PB15</text>
-<rect x="1180.0" y="879.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="878.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="895.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">GPIOC Input Config</text>
-<text x="1294.0" y="910.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">PC13 NOPULL</text>
-<rect x="1180.0" y="937.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="936.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="953.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPI2 CR1 / CR2</text>
-<text x="1294.0" y="968.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">MSTR &amp; SSOE Setup</text>
-<rect x="1180.0" y="995.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="994.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="1011.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">TXE / RXE / BSY</text>
-<text x="1294.0" y="1026.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Status Flag Polling</text>
-<rect x="1180.0" y="1053.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="1052.0" width="228.0" height="46.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1294.0" y="1069.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">OVR Clear Sequence</text>
-<text x="1294.0" y="1084.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">DR + SR Read</text>
-<rect x="1180.0" y="1111.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="1110.0" width="228.0" height="46.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="1294.0" y="1127.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">500k-Cycle Loop</text>
-<text x="1294.0" y="1142.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Button Debounce</text>
-<rect x="1180.0" y="1169.8" width="228.0" height="46.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1180.0" y="1168.0" width="228.0" height="46.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1294.0" y="1185.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">AVR Slave Init</text>
-<text x="1294.0" y="1200.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">SPCR = (1 &lt;&lt; SPE)</text>
-<rect x="1180" y="1294" width="228" height="84" rx="10" fill="rgba(255,255,255,0.68)" stroke="#94A3B8" stroke-width="1.2"/>
-<text x="1294" y="1318" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#334155">VERIFIED TRANSFER</text>
-<text x="1294" y="1340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#0F172A">0x05 + &#x27;Hello&#x27; (6 B)</text>
-<text x="1294" y="1360" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Mode 0 · 24 MHz LA Verified</text>
-<rect x="44" y="1434" width="1392" height="226" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.0"/>
-<text x="72" y="1547" text-anchor="middle" transform="rotate(-90 72 1547)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="#64748B">HARDWARE</text>
-<text x="108.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Core Boards &amp; Components</text>
-<rect x="108.0" y="1495.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1494.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="213.0" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">STM32 Nucleo-F410RB</text>
-<text x="213.0" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">3.3V SPI Master</text>
-<rect x="328.0" y="1495.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="328.0" y="1494.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="433.0" y="1509.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Arduino Board (AVR)</text>
-<text x="433.0" y="1524.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">5V SPI Slave</text>
-<rect x="108.0" y="1547.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1546.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="213.0" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">3.3V-5V Level Shifter</text>
-<text x="213.0" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Bidirectional Module</text>
-<rect x="328.0" y="1547.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="328.0" y="1546.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="433.0" y="1561.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">PC13 Onboard Button</text>
-<text x="433.0" y="1576.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Active-Low Trigger</text>
-<rect x="108.0" y="1599.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1598.0" width="210.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="213.0" y="1613.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Breadboard &amp; Jumpers</text>
-<text x="213.0" y="1628.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="600" fill="#1F2937">Common GND Bus</text>
-<rect x="328.0" y="1599.8" width="210.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="328.0" y="1598.0" width="210.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="433.0" y="1613.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">MISO Line (PB14-D12)</text>
-<text x="433.0" y="1628.6" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.0" font-weight="500" fill="#334155">Optional Duplex</text>
-<text x="572.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Power &amp; Test Equipment</text>
-<rect x="572.0" y="1495.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1494.0" width="252.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="698.0" y="1517.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">24 MHz USB Logic Analyzer</text>
-<rect x="572.0" y="1547.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1546.0" width="252.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="698.0" y="1569.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">3.3V LV &amp; 5V HV Rails</text>
-<rect x="572.0" y="1599.8" width="252.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="572.0" y="1598.0" width="252.0" height="42.0" rx="6" fill="#FCD8BF" stroke="#8D5F43" stroke-width="1.35"/>
-<text x="698.0" y="1621.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Saleae Logic 2 SPI Decoder</text>
-<text x="858.0" y="1476.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.0" font-weight="700" fill="#0F172A">Verification &amp; Hardware Roadmap</text>
-<rect x="858.0" y="1495.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="858.0" y="1494.0" width="269.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="992.5" y="1517.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">NSS Low-to-High Framing</text>
-<rect x="1139.0" y="1495.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1139.0" y="1494.0" width="269.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1273.5" y="1517.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">SCK Idle-Low Rising Edge</text>
-<rect x="858.0" y="1547.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="858.0" y="1546.0" width="269.0" height="42.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="992.5" y="1569.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Decoded 0x05 + &#x27;Hello&#x27;</text>
-<rect x="1139.0" y="1547.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1139.0" y="1546.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1273.5" y="1569.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Connect PB14 MISO Shifter</text>
-<rect x="858.0" y="1599.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="858.0" y="1598.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="992.5" y="1621.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">EXTI Interrupt Debounce</text>
-<rect x="1139.0" y="1599.8" width="269.0" height="42.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="1139.0" y="1598.0" width="269.0" height="42.0" rx="6" fill="#EEF2F6" stroke="#A3B1BF" stroke-width="1.35"/>
-<text x="1273.5" y="1621.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="500" fill="#334155">Multi-Slave CS Expansion</text>
-<rect x="44" y="1684" width="1392" height="146" rx="18" fill="#EFFAF4" stroke="#16A366" stroke-width="3.2"/>
-<text x="72" y="1757" text-anchor="middle" transform="rotate(-90 72 1757)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="800" letter-spacing="3" fill="#0F7B4B">OUTCOMES</text>
-<rect x="108.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="318.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Zero-HAL STM32F410RB Bare-Metal Drivers</text>
-<rect x="546.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="546.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="756.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Hardware NSS Framing via SSOE &amp; BSY Guard</text>
-<rect x="984.0" y="1713.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="984.0" y="1712.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1194.0" y="1733.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Safe 3.3V-to-5V Cross-Voltage SPI Link</text>
-<rect x="108.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="108.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="318.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Verified Length-Prefixed &#x27;Hello&#x27; Frame</text>
-<rect x="546.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="546.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="756.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">24 MHz Saleae Logic 2 Waveform Proof</text>
-<rect x="984.0" y="1765.8" width="420.0" height="38.0" rx="6" fill="rgba(15,23,42,0.08)"/>
-<rect x="984.0" y="1764.0" width="420.0" height="38.0" rx="6" fill="#FFE863" stroke="#8E7A00" stroke-width="1.35"/>
-<text x="1194.0" y="1785.4" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.0" font-weight="600" fill="#1F2937">Reusable GPIO, EXTI, NVIC &amp; SPI Drivers</text>
-<text x="46" y="1862" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Source: github.com/OceanBhatnagar/STM32-MASTER-SLAVE-SPI-Communication</text>
-<text x="46" y="1884" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#475569">Creator: Ocean Bhatnagar · Platform: STM32F410RB Master + Arduino AVR Slave</text>
-<text x="1434" y="1862" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#334155">MIT License · © 2026 Ocean Bhatnagar</text>
-<text x="1434" y="1884" text-anchor="end" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" fill="#64748B">Generated from verified repository source &amp; docs</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="870" viewBox="0 0 1540 870">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#20252B"/></marker></defs>
+<rect x="0.0" y="0.0" width="1540.0" height="870.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="28.0" y="43.0" font-family="Georgia, Times New Roman, serif" font-size="32.0" font-weight="bold" text-anchor="start" fill="#20252B">STM32 MASTER SLAVE SPI Communication</text>
+<text x="28.0" y="76.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="start" fill="#4D5660">System architecture and interfaces</text>
+<rect x="28.0" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="259.7" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Master</text>
+<text x="41.0" y="210.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
+<rect x="42.0" y="219.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="148.8" y="267.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Main.c</text>
+<rect x="263.7" y="219.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="370.5" y="267.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Send data</text>
+<text x="41.0" y="366.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Drivers</text>
+<rect x="42.0" y="375.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="148.8" y="423.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">SPI2 driver</text>
+<rect x="263.7" y="375.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="370.5" y="411.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">GPIO interrupt</text>
+<text x="370.5" y="435.3" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">driver</text>
+<text x="41.0" y="522.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Hardware</text>
+<rect x="42.0" y="531.0" width="435.3" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="259.7" y="579.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">PC13 button</text>
+<rect x="28.0" y="636.0" width="463.3" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
+<text x="259.7" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">STM32F410RB · 3.3 V</text>
+<rect x="537.3" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="769.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Signal bridge</text>
+<text x="550.3" y="315.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">System</text>
+<rect x="551.3" y="324.0" width="435.3" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="769.0" y="372.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">NSS / SCK / MOSI</text>
+<text x="550.3" y="471.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Hardware</text>
+<rect x="551.3" y="480.0" width="213.7" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="658.2" y="528.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Level shifter</text>
+<rect x="773.0" y="480.0" width="213.7" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="879.8" y="528.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Logic analyzer</text>
+<rect x="1046.7" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="1278.3" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Slave</text>
+<text x="1059.7" y="288.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
+<rect x="1060.7" y="297.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1167.5" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">SPI_Receive.ino</text>
+<rect x="1282.3" y="297.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="1389.2" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Serial monitor</text>
+<text x="1059.7" y="444.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Drivers</text>
+<rect x="1060.7" y="453.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="1167.5" y="500.9" font-family="Georgia, Times New Roman, serif" font-size="20.3" font-weight="normal" text-anchor="middle" fill="#20252B">AVR hardware SPI</text>
+<rect x="1282.3" y="453.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="1389.2" y="501.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Serial UART</text>
+<rect x="1046.7" y="636.0" width="463.3" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
+<text x="1278.3" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">Arduino · 5 V</text>
+<path d="M491.3 405 H537.3" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
+<circle cx="514.3" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="514.3" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
+<path d="M1000.7 405 H1046.7" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
+<circle cx="1023.7" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="1023.7" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
+<text x="28.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="bold" text-anchor="start" fill="#20252B">Connections</text>
+<circle cx="190.0" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="190.0" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
+<text x="209.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">SPI2</text>
+<circle cx="837.0" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
+<text x="837.0" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
+<text x="856.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">SPI</text>
+<rect x="28.0" y="808.0" width="29.0" height="21.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
+<text x="68.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Hardware</text>
+<rect x="255.0" y="808.0" width="29.0" height="21.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
+<text x="295.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Drivers</text>
+<rect x="482.0" y="808.0" width="29.0" height="21.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
+<text x="522.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">System</text>
+<rect x="709.0" y="808.0" width="29.0" height="21.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
+<text x="749.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">User apps</text>
+<text x="1510.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="end" fill="#4D5660">System architecture</text>
 </svg>
