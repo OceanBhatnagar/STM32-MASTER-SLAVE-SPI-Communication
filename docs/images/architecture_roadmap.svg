@@ -1,70 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="870" viewBox="0 0 1540 870">
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#20252B"/></marker></defs>
-<rect x="0.0" y="0.0" width="1540.0" height="870.0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
-<text x="28.0" y="43.0" font-family="Georgia, Times New Roman, serif" font-size="32.0" font-weight="bold" text-anchor="start" fill="#20252B">STM32 MASTER SLAVE SPI Communication</text>
-<text x="28.0" y="76.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="start" fill="#4D5660">System architecture and interfaces</text>
-<rect x="28.0" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="259.7" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Master</text>
-<text x="41.0" y="210.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
-<rect x="42.0" y="219.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
-<text x="148.8" y="267.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Main.c</text>
-<rect x="263.7" y="219.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
-<text x="370.5" y="267.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Send data</text>
-<text x="41.0" y="366.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Drivers</text>
-<rect x="42.0" y="375.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
-<text x="148.8" y="423.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">SPI2 driver</text>
-<rect x="263.7" y="375.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
-<text x="370.5" y="411.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">GPIO interrupt</text>
-<text x="370.5" y="435.3" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">driver</text>
-<text x="41.0" y="522.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Hardware</text>
-<rect x="42.0" y="531.0" width="435.3" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
-<text x="259.7" y="579.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">PC13 button</text>
-<rect x="28.0" y="636.0" width="463.3" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
-<text x="259.7" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">STM32F410RB · 3.3 V</text>
-<rect x="537.3" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="769.0" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Signal bridge</text>
-<text x="550.3" y="315.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">System</text>
-<rect x="551.3" y="324.0" width="435.3" height="82.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
-<text x="769.0" y="372.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">NSS / SCK / MOSI</text>
-<text x="550.3" y="471.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Hardware</text>
-<rect x="551.3" y="480.0" width="213.7" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
-<text x="658.2" y="528.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Level shifter</text>
-<rect x="773.0" y="480.0" width="213.7" height="82.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
-<text x="879.8" y="528.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Logic analyzer</text>
-<rect x="1046.7" y="119.0" width="463.3" height="582.0" fill="none" stroke="#343B43" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="1278.3" y="151.8" font-family="Georgia, Times New Roman, serif" font-size="23.0" font-weight="bold" text-anchor="middle" fill="#20252B">Slave</text>
-<text x="1059.7" y="288.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">User apps</text>
-<rect x="1060.7" y="297.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
-<text x="1167.5" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">SPI_Receive.ino</text>
-<rect x="1282.3" y="297.0" width="213.7" height="82.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
-<text x="1389.2" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Serial monitor</text>
-<text x="1059.7" y="444.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#424B54">Drivers</text>
-<rect x="1060.7" y="453.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
-<text x="1167.5" y="500.9" font-family="Georgia, Times New Roman, serif" font-size="20.3" font-weight="normal" text-anchor="middle" fill="#20252B">AVR hardware SPI</text>
-<rect x="1282.3" y="453.0" width="213.7" height="82.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
-<text x="1389.2" y="501.1" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="middle" fill="#20252B">Serial UART</text>
-<rect x="1046.7" y="636.0" width="463.3" height="65.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.5"/>
-<text x="1278.3" y="676.0" font-family="Georgia, Times New Roman, serif" font-size="22.0" font-weight="normal" text-anchor="middle" fill="#20252B">Arduino · 5 V</text>
-<path d="M491.3 405 H537.3" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
-<circle cx="514.3" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
-<text x="514.3" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
-<path d="M1000.7 405 H1046.7" fill="none" stroke="#20252B" stroke-width="2.3" marker-end="url(#arr)"/>
-<circle cx="1023.7" cy="385.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
-<text x="1023.7" y="390.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
-<text x="28.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="bold" text-anchor="start" fill="#20252B">Connections</text>
-<circle cx="190.0" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
-<text x="190.0" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">1</text>
-<text x="209.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">SPI2</text>
-<circle cx="837.0" cy="729.0" r="11" fill="white" stroke="#20252B" stroke-width="1.4"/>
-<text x="837.0" y="734.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#20252B">2</text>
-<text x="856.0" y="735.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#20252B">SPI</text>
-<rect x="28.0" y="808.0" width="29.0" height="21.0" fill="#F9E8A5" stroke="#737B83" stroke-width="1.4"/>
-<text x="68.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Hardware</text>
-<rect x="255.0" y="808.0" width="29.0" height="21.0" fill="#F8D0D2" stroke="#737B83" stroke-width="1.4"/>
-<text x="295.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">Drivers</text>
-<rect x="482.0" y="808.0" width="29.0" height="21.0" fill="#ADC9F4" stroke="#737B83" stroke-width="1.4"/>
-<text x="522.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">System</text>
-<rect x="709.0" y="808.0" width="29.0" height="21.0" fill="#B5E7B8" stroke="#737B83" stroke-width="1.4"/>
-<text x="749.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#20252B">User apps</text>
-<text x="1510.0" y="826.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="end" fill="#4D5660">System architecture</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1120" viewBox="0 0 1540 1120">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#202832"/></marker></defs>
+<rect width="1540" height="1120" fill="white"/>
+<text x="28.0" y="45.0" font-family="Georgia, Times New Roman, serif" font-size="34.0" font-weight="bold" text-anchor="start" fill="#202832">STM32 MASTER SLAVE SPI Communication</text>
+<text x="28.0" y="78.0" font-family="Georgia, Times New Roman, serif" font-size="21.0" font-weight="normal" text-anchor="start" fill="#52606D">System architecture  /  components, interfaces and control flow</text>
+<text x="1512.0" y="49.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="end" fill="#52606D">Architecture · Detailed</text>
+<rect x="28.0" y="120.0" width="464.0" height="884.0" fill="white" stroke="#202832" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="260.0" y="153.0" font-family="Georgia, Times New Roman, serif" font-size="24.0" font-weight="bold" text-anchor="middle" fill="#202832">Master</text>
+<text x="260.0" y="179.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="normal" text-anchor="middle" fill="#52606D">Platform / assembly</text>
+<text x="41.0" y="212.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">User apps</text>
+<path d="M41.0 219.0 H479.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="41.0" y="242.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="148.5" y="291.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Main.c</text>
+<rect x="264.0" y="242.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="371.5" y="291.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Send data</text>
+<rect x="41.0" y="340.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="148.5" y="378.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Frame</text>
+<text x="148.5" y="399.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Length + payload</text>
+<text x="41.0" y="445.5" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">Drivers</text>
+<path d="M41.0 452.5 H479.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="41.0" y="475.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="148.5" y="524.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SPI2 driver</text>
+<rect x="264.0" y="475.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="371.5" y="524.3" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="normal" text-anchor="middle" fill="#202832">GPIO interrupt driver</text>
+<rect x="41.0" y="573.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="148.5" y="612.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">PB12</text>
+<text x="148.5" y="633.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">NSS</text>
+<rect x="264.0" y="573.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="371.5" y="612.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">PB13</text>
+<text x="371.5" y="633.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SCK</text>
+<rect x="41.0" y="671.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="148.5" y="710.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">PB15</text>
+<text x="148.5" y="731.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">MOSI</text>
+<rect x="264.0" y="671.5" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="371.5" y="710.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">GPIO AF5</text>
+<text x="371.5" y="731.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SPI2</text>
+<text x="41.0" y="777.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">Hardware</text>
+<path d="M41.0 784.0 H479.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="41.0" y="807.0" width="438.0" height="86.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="260.0" y="856.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">PC13 button</text>
+<rect x="28.0" y="909.0" width="464.0" height="78.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="260.0" y="954.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">STM32F410RB · 3.3 V</text>
+<rect x="538.0" y="120.0" width="464.0" height="884.0" fill="white" stroke="#202832" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="770.0" y="153.0" font-family="Georgia, Times New Roman, serif" font-size="24.0" font-weight="bold" text-anchor="middle" fill="#202832">Signal bridge</text>
+<text x="770.0" y="179.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="normal" text-anchor="middle" fill="#52606D">Components and interfaces</text>
+<text x="551.0" y="353.5" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">System</text>
+<path d="M551.0 360.5 H989.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="551.0" y="383.5" width="215.0" height="86.0" fill="#ADC9F4" stroke="#687480" stroke-width="1.3"/>
+<text x="658.5" y="432.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">NSS / SCK / MOSI</text>
+<rect x="774.0" y="383.5" width="215.0" height="86.0" fill="#ADC9F4" stroke="#687480" stroke-width="1.3"/>
+<text x="881.5" y="422.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SPI mode 0</text>
+<text x="881.5" y="443.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">CPOL 0 / CPHA 0</text>
+<rect x="551.0" y="481.5" width="215.0" height="86.0" fill="#ADC9F4" stroke="#687480" stroke-width="1.3"/>
+<text x="658.5" y="520.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Logic 2</text>
+<text x="658.5" y="541.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SCK / MOSI / NSS</text>
+<text x="551.0" y="614.5" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">Hardware</text>
+<path d="M551.0 621.5 H989.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="551.0" y="644.5" width="215.0" height="86.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="658.5" y="693.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Level shifter</text>
+<rect x="774.0" y="644.5" width="215.0" height="86.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="881.5" y="693.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Logic analyzer</text>
+<rect x="551.0" y="742.5" width="215.0" height="86.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="658.5" y="781.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">3.3 V / 5 V</text>
+<text x="658.5" y="802.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Shared ground</text>
+<rect x="1048.0" y="120.0" width="464.0" height="884.0" fill="white" stroke="#202832" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="1280.0" y="153.0" font-family="Georgia, Times New Roman, serif" font-size="24.0" font-weight="bold" text-anchor="middle" fill="#202832">Slave</text>
+<text x="1280.0" y="179.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="normal" text-anchor="middle" fill="#52606D">Platform / assembly</text>
+<text x="1061.0" y="266.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">User apps</text>
+<path d="M1061.0 273.0 H1499.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="1061.0" y="296.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="1168.5" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SPI_Receive.ino</text>
+<rect x="1284.0" y="296.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="1391.5" y="345.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Serial monitor</text>
+<rect x="1061.0" y="394.0" width="215.0" height="86.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="1168.5" y="432.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Serial output</text>
+<text x="1168.5" y="453.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">9600 baud</text>
+<text x="1061.0" y="527.0" font-family="Georgia, Times New Roman, serif" font-size="17.0" font-weight="bold" text-anchor="start" fill="#52606D">Drivers</text>
+<path d="M1061.0 534.0 H1499.0" stroke="#B9C2CB" stroke-width="1"/>
+<rect x="1061.0" y="557.0" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="1168.5" y="606.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">AVR hardware SPI</text>
+<rect x="1284.0" y="557.0" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="1391.5" y="606.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Serial UART</text>
+<rect x="1061.0" y="655.0" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="1168.5" y="693.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Pin 10</text>
+<text x="1168.5" y="714.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SS</text>
+<rect x="1284.0" y="655.0" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="1391.5" y="693.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Pin 13</text>
+<text x="1391.5" y="714.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">SCK</text>
+<rect x="1061.0" y="753.0" width="215.0" height="86.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="1168.5" y="791.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Pin 11</text>
+<text x="1168.5" y="812.6" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">MOSI</text>
+<rect x="1048.0" y="909.0" width="464.0" height="78.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="1280.0" y="954.1" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="middle" fill="#202832">Arduino · 5 V</text>
+<path d="M492.0 520 H538.0" fill="none" stroke="#202832" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="515.0" cy="495.0" r="12" fill="white" stroke="#202832" stroke-width="1.4"/>
+<text x="515.0" y="500.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#202832">1</text>
+<path d="M1002.0 520 H1048.0" fill="none" stroke="#202832" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="1025.0" cy="495.0" r="12" fill="white" stroke="#202832" stroke-width="1.4"/>
+<text x="1025.0" y="500.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#202832">2</text>
+<text x="28.0" y="1035.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="bold" text-anchor="start" fill="#202832">Interfaces</text>
+<circle cx="175.0" cy="1029.0" r="12" fill="white" stroke="#202832" stroke-width="1.4"/>
+<text x="175.0" y="1034.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#202832">1</text>
+<text x="196.0" y="1035.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#202832">SPI2</text>
+<circle cx="835.0" cy="1029.0" r="12" fill="white" stroke="#202832" stroke-width="1.4"/>
+<text x="835.0" y="1034.0" font-family="Georgia, Times New Roman, serif" font-size="15.0" font-weight="bold" text-anchor="middle" fill="#202832">2</text>
+<text x="856.0" y="1035.0" font-family="Georgia, Times New Roman, serif" font-size="19.0" font-weight="normal" text-anchor="start" fill="#202832">SPI</text>
+<text x="28.0" y="1064.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="bold" text-anchor="start" fill="#202832">Legend</text>
+<rect x="28.0" y="1075.0" width="29.0" height="20.0" fill="#F9E8A5" stroke="#687480" stroke-width="1.3"/>
+<text x="67.0" y="1092.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#202832">Hardware</text>
+<rect x="235.0" y="1075.0" width="29.0" height="20.0" fill="#F8D0D2" stroke="#687480" stroke-width="1.3"/>
+<text x="274.0" y="1092.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#202832">Drivers</text>
+<rect x="420.0" y="1075.0" width="29.0" height="20.0" fill="#ADC9F4" stroke="#687480" stroke-width="1.3"/>
+<text x="459.0" y="1092.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#202832">System</text>
+<rect x="610.0" y="1075.0" width="29.0" height="20.0" fill="#B5E7B8" stroke="#687480" stroke-width="1.3"/>
+<text x="649.0" y="1092.0" font-family="Georgia, Times New Roman, serif" font-size="20.0" font-weight="normal" text-anchor="start" fill="#202832">User apps</text>
+<text x="1512.0" y="1092.0" font-family="Georgia, Times New Roman, serif" font-size="18.0" font-weight="normal" text-anchor="end" fill="#52606D">System architecture</text>
 </svg>
